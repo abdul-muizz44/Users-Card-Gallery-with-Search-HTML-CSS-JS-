@@ -57,48 +57,55 @@ const users = [
 let all_cards = document.querySelector('.all-cards');
 
 function showUsers(arr) {
-    arr.forEach(function (user) {
-        let card = document.createElement('div');
-        card.classList.add('card', 'relative', 'w-52', 'h-80', 'rounded-2xl', 'overflow-hidden', 'shadow-2xl');
 
-        let img = document.createElement('img');
-        img.classList.add('bg-img', 'w-full', 'h-full', 'object-cover');
-        img.src = user.pic;
+    if (arr.length === 0) {
+        let msg = document.createElement('h2');
+        msg.classList.add(
+            'text-2xl', 'font-semibold', 'text-gray-600', 'text-center', 'w-full', 'mt-10'
+        );
+        msg.textContent = "No users found";
+        all_cards.appendChild(msg);
+    } else {
+        arr.forEach(function (user) {
+            let card = document.createElement('div');
+            card.classList.add('card', 'relative', 'w-52', 'h-80', 'rounded-2xl', 'overflow-hidden', 'shadow-2xl');
 
-        let blurredLayer = document.createElement('div');
-        blurredLayer.classList.add('blurred-layer', 'absolute', 'inset-0', 'bg-black/40');
+            let img = document.createElement('img');
+            img.classList.add('bg-img', 'w-full', 'h-full', 'object-cover');
+            img.src = user.pic;
 
-        let content = document.createElement('div');
-        content.classList.add('content', 'absolute', 'bottom-5', 'left-5', 'text-white', 'z-10');
+            let blurredLayer = document.createElement('div');
+            blurredLayer.classList.add('blurred-layer', 'absolute', 'inset-0', 'bg-black/40');
 
-        let name = document.createElement('h3');
-        name.classList.add('text-sm', 'font-semibold');
-        name.textContent = user.name;
+            let content = document.createElement('div');
+            content.classList.add('content', 'absolute', 'bottom-5', 'left-5', 'text-white', 'z-10');
 
-        let bio = document.createElement('p');
-        bio.classList.add('text-xs', 'text-gray-300');
-        bio.textContent = user.bio;
+            let name = document.createElement('h3');
+            name.classList.add('text-sm', 'font-semibold');
+            name.textContent = user.name;
 
-        content.appendChild(name);
-        content.appendChild(bio);
+            let bio = document.createElement('p');
+            bio.classList.add('text-xs', 'text-gray-300');
+            bio.textContent = user.bio;
 
-        card.appendChild(img);
-        card.appendChild(blurredLayer);
-        card.appendChild(content);
-        all_cards.appendChild(card);
-    });
+            content.appendChild(name);
+            content.appendChild(bio);
+
+            card.appendChild(img);
+            card.appendChild(blurredLayer);
+            card.appendChild(content);
+            all_cards.appendChild(card);
+        });
+    }
 }
 
 showUsers(users);
 
 const inp = document.querySelector('.inp');
-
-inp.addEventListener('input', function (e) {
-    let newusers = users.filter((user) => {
-        return user.name.startsWith(inp.value);
-    });
-    all_cards.innerHTML = "";
+inp.addEventListener('input', function () {
+    let newusers = users.filter((user) =>
+        user.name.toLowerCase().includes(inp.value.toLowerCase())
+    );
+    all_cards.innerHTML = '';
     showUsers(newusers);
 });
-
-
